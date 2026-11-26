@@ -1,0 +1,16 @@
+---
+// Cadre de téléphone autour d'une vraie capture d'écran.
+interface Props { src: string; alt: string; width?: number; height?: number; class?: string; loading?: 'lazy' | 'eager' }
+const { src, alt, width = 390, height = 844, class: cls, loading = 'lazy' } = Astro.props;
+---
+<figure class:list={['phone', cls]}>
+  <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" />
+</figure>
+
+<style>
+  .phone {
+    margin: 0; padding: 7px; border-radius: 34px; background: #0d1824;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 0 0 1px #000 inset, 0 30px 60px -20px rgba(0,0,0,.7);
+  }
+  .phone img { width: 100%; height: auto; border-radius: 27px; background: #fff; }
+</style>

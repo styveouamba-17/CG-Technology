@@ -1,0 +1,520 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import Phone from '../components/Phone.astro';
+
+const WA = 'https://wa.me/221778966464?text=Bonjour%20CG%20Technology%2C%20je%20souhaite%20un%20diagnostic%20gratuit.';
+const PHONE = '+221 77 896 64 64';
+const EMAIL = 'styveouamba@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/company/145515531';
+const FACEBOOK = 'https://www.facebook.com/share/1A6VSVxFbE/?mibextid=wwXIfr';
+const CTA = 'Diagnostic gratuit sur WhatsApp';
+
+const nav = [
+  { href: '#realisations', label: 'Réalisations' },
+  { href: '#offres', label: 'Offres' },
+  { href: '#methode', label: 'Méthode' },
+  { href: '#studio', label: 'Le studio' },
+];
+
+const problems = [
+  { icon: 'dashboard', t: 'Tout se gère à la main', d: 'Cahiers, fichiers Excel, messages WhatsApp : l’information se perd et votre équipe y passe ses journées.', fix: 'Nous réunissons tout dans un seul outil, simple à utiliser.' },
+  { icon: 'globe', t: 'Votre site ne rapporte rien', d: 'Lent sur téléphone, introuvable sur Google : personne ne vous contacte grâce à lui.', fix: 'Un site rapide, pensé mobile, relié à WhatsApp et Google Maps.' },
+  { icon: 'users', t: 'Votre prestataire a disparu', d: 'Le projet est livré, puis plus de nouvelles. Au premier souci, vous êtes seul.', fix: 'Nous restons après la livraison : formation, maintenance, évolutions.' },
+] as const;
+
+const offers = [
+  { icon: 'dashboard', t: 'Plateformes sur mesure', d: 'Gestion interne, réservations, boutique en ligne avec Mobile Money, tableau de bord.', flagship: true },
+  { icon: 'globe', t: 'Sites web', d: 'Un site vitrine rapide, pensé pour le téléphone, avec WhatsApp et Google Maps.', flagship: false },
+  { icon: 'cloud', t: 'Logiciels en ligne', d: 'Des logiciels prêts à l’emploi, comme Ekolys pour la gestion des écoles.', flagship: false },
+  { icon: 'cpu', t: 'Objets connectés', d: 'Capteurs, suivi à distance et automatisation : vos équipements vous préviennent.', flagship: false },
+  { icon: 'cap', t: 'Formation', d: 'Développement web, IoT et outils numériques pour PME : vos équipes gagnent en autonomie.', flagship: false },
+  { icon: 'wrench', t: 'Maintenance et évolutions', d: 'Mises à jour, sauvegardes, support et hébergement. Votre outil reste fiable.', flagship: false },
+] as const;
+
+const steps = [
+  { t: 'Écouter', d: 'Un diagnostic gratuit de 30 minutes pour comprendre votre activité et vos priorités.' },
+  { t: 'Proposer', d: 'Un devis écrit et clair, avec les étapes et les dates de livraison. Acompte de 40 à 50 %.' },
+  { t: 'Construire', d: 'Des démonstrations régulières. Vous validez chaque étape avant la suivante.' },
+  { t: 'Accompagner', d: 'Formation de vos équipes, maintenance et évolutions après la livraison.' },
+];
+
+const values = [
+  { t: 'Professionnel', items: ['Devis écrit et détaillé', 'Planning daté', 'Points d’avancement réguliers', 'Délais tenus'] },
+  { t: 'À l’écoute', items: ['Diagnostic gratuit de 30 minutes', 'Démonstrations à chaque étape', 'Des mots simples, sans jargon'] },
+  { t: 'Responsable', items: ['Code maintenable', 'Données protégées', 'Prix transparents', 'Formation et suivi après livraison'] },
+];
+---
+<Base
+  title="CG Technology · Studio digital à Dakar : plateformes, sites web et logiciels"
+  description="CG Technology conçoit des outils numériques sur mesure pour les écoles, PME et entrepreneurs d’Afrique de l’Ouest et centrale : plateformes, sites web, logiciels, IoT. Diagnostic gratuit sur WhatsApp."
+>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="#top" class="nav__logo" aria-label="CG Technology, haut de page"><Logo dark size={28} /></a>
+      <nav class="nav__links" aria-label="Navigation principale">
+        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <div class="nav__end">
+        <a class="nav__contact" href="#contact">Contact</a>
+        <a class="btn btn--sm" href={WA} target="_blank" rel="noopener">Nous écrire</a>
+        <button class="nav__burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sheet"><Icon name="menu" size={20} /></button>
+      </div>
+    </div>
+    <div class="sheet" id="sheet" hidden>
+      <nav class="wrap" aria-label="Menu mobile">
+        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Des outils numériques utiles, <span class="muted">conçus à votre écoute.</span></h1>
+        <div class="hero__row">
+          <p class="hero__lead">CG Technology est un studio digital à Dakar. Nous concevons les plateformes, sites et logiciels des écoles, PME et entrepreneurs, et nous restons après la livraison.</p>
+          <div class="hero__actions">
+            <a class="btn btn--lg" href={WA} target="_blank" rel="noopener">
+              <img class="wa" src="/icons/whatsapp.svg" alt="" width="18" height="18" />{CTA}
+            </a>
+            <a class="btn btn--lg btn--quiet" href="#realisations">Voir nos réalisations</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap stage">
+        <div class="tilt">
+          <div class="frame frame--hero">
+            <div class="bar"><i></i><i></i><i></i><span>web.ekolys.com · Tableau de bord</span></div>
+            <img src="/img/ekolys-dashboard.webp" alt="Tableau de bord d’Ekolys : élèves inscrits, classes actives, mensualités collectées et remplissage des classes" width="1320" height="560" fetchpriority="high" />
+          </div>
+          <Phone class="hero__phone" src="/img/madia-mobile.webp" alt="Accueil de Madia sur téléphone : vendeurs en direct et plats populaires près de vous" loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <section class="sec founder" id="studio">
+      <div class="wrap">
+        <p class="statement">
+          Derrière CG Technology, il y a Styve Ouamba, développeur à Dakar.
+          <span class="muted">Vous parlez directement à celui qui conçoit, code et maintient votre outil. Sans intermédiaire, sans jargon.</span>
+        </p>
+        <div class="founder__row">
+          <div class="who">
+            <span class="who__av"><Logo dark size={30} withName={false} /></span>
+            <span><b>Styve Ouamba</b><span>Fondateur, développeur d’applications et d’objets connectés</span></span>
+          </div>
+          <dl class="facts">
+            <div><dt>Basé à Dakar</dt><dd>Congo (Brazzaville) servi à distance</dd></div>
+            <div><dt>Du lundi au samedi</dt><dd>Réponse directe sur WhatsApp</dd></div>
+            <div><dt>Diagnostic offert</dt><dd>30 minutes, sans engagement</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--line" id="problemes">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Ce que nous réglons</h2>
+          <p>Trois situations que vivent la plupart des écoles et des commerces avec qui nous parlons.</p>
+        </div>
+        <ul class="probs">
+          {problems.map((p) => (
+            <li>
+              <Icon name={p.icon} size={22} class="probs__ic" />
+              <h3>{p.t}</h3>
+              <p class="probs__pain">{p.d}</p>
+              <p class="probs__fix"><Icon name="arrow" size={16} />{p.fix}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--line" id="realisations">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Nos produits tournent déjà au Sénégal</h2>
+          <p>Nous construisons et faisons tourner nos propres outils. Ce que nous apprenons sur le terrain profite à chaque client.</p>
+        </div>
+
+        <article class="panel panel--ekolys">
+          <div class="panel__text">
+            <h3 class="pname">Ekolys</h3>
+            <p class="pkind">Logiciel de gestion scolaire</p>
+            <p class="pdesc">De l’inscription au bulletin : élèves, classes, frais, paiements et emplois du temps. Les impayés sont suivis famille par famille.</p>
+            <p class="pfig"><b class="num">2</b> écoles clientes</p>
+            <a class="link" href="https://web.ekolys.com/" target="_blank" rel="noopener">Visiter Ekolys <Icon name="external" size={15} /></a>
+          </div>
+          <div class="panel__vis">
+            <div class="frame"><img src="/img/ekolys-impayes.webp" alt="Écran des impayés d’Ekolys : familles en retard, montants restant à percevoir" width="552" height="500" loading="lazy" decoding="async" /></div>
+          </div>
+        </article>
+
+        <div class="panel-row">
+          <article class="panel">
+            <div class="panel__text">
+              <h3 class="pname">Madia</h3>
+              <p class="pkind">Marketplace de cuisine à Dakar</p>
+              <p class="pdesc">Les petits vendeurs de Dakar proposent leur cuisine en ligne. « La nourriture, en toute confiance. »</p>
+              <p class="pfig"><b class="num">9</b> vendeurs</p>
+              <a class="link" href="https://madia.akylian.com/" target="_blank" rel="noopener">Visiter Madia <Icon name="external" size={15} /></a>
+            </div>
+            <div class="panel__vis panel__vis--phone">
+              <Phone src="/img/madia-mobile.webp" alt="Madia sur téléphone : vendeurs en direct, recherche et catégories de plats" />
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__text">
+              <h3 class="pname">Lokky</h3>
+              <p class="pkind">Application mobile de sorties</p>
+              <p class="pdesc">Trouver des sorties et activités près de chez soi à Dakar, et les personnes avec qui les partager.</p>
+              <p class="pfig"><b class="num">23</b> utilisateurs</p>
+              <div class="stores">
+                <a class="link" href="https://www.lokky.app/" target="_blank" rel="noopener">Visiter Lokky <Icon name="external" size={15} /></a>
+                <span class="stores__badges"><img src="/icons/app-store.svg" alt="App Store" width="18" height="18" /><img src="/icons/google-play.svg" alt="Google Play" width="17" height="18" /></span>
+              </div>
+            </div>
+            <div class="panel__vis fan">
+              <Phone class="fan__a" src="/img/lokky-discover.webp" alt="Lokky : idées de sorties près de chez soi" width={272} height={428} />
+              <Phone class="fan__b" src="/img/lokky-event.webp" alt="Lokky : détail d’une sortie, baignade à Ngor" width={272} height={428} />
+              <Phone class="fan__c" src="/img/lokky-chat.webp" alt="Lokky : discussion du groupe avant la sortie" width={272} height={428} />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--line" id="offres">
+      <div class="wrap offers">
+        <div class="offers__head">
+          <h2>Six façons de faire avancer votre activité</h2>
+          <p>Prix sur devis, après un diagnostic gratuit. Vous savez ce que vous payez, et pourquoi.</p>
+          <a class="link" href={WA} target="_blank" rel="noopener">Décrire mon besoin sur WhatsApp <Icon name="arrow" size={15} /></a>
+        </div>
+        <ul class="offers__list">
+          {offers.map((o) => (
+            <li class:list={{ flagship: o.flagship }}>
+              <Icon name={o.icon} size={20} class="offers__ic" />
+              <div>
+                <h3>{o.t}{o.flagship && <span class="tag">Offre phare</span>}</h3>
+                <p>{o.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec sec--line" id="methode">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Quatre étapes, aucune surprise</h2>
+          <p>Vous savez toujours où en est votre projet, ce qui vient ensuite et quand.</p>
+        </div>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li>
+              <span class="steps__n num">Étape {i + 1}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec sec--line promise" id="engagements">
+      <div class="wrap">
+        <blockquote>« Votre technologie est notre responsabilité, <span class="muted">avant et après la livraison.</span> »</blockquote>
+        <div class="values">
+          {values.map((v) => (
+            <div>
+              <h3>{v.t}</h3>
+              <ul>{v.items.map((it) => <li><Icon name="check" size={15} />{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <p class="terrain">Pensé pour le terrain : connexion instable, paiement Mobile Money, usage sur téléphone, utilisateurs peu habitués au numérique.</p>
+      </div>
+    </section>
+
+    <section class="sec close" id="contact">
+      <div class="wrap">
+        <Logo dark size={56} withName={false} />
+        <h2>Parlons de votre projet.</h2>
+        <p>Un diagnostic gratuit de 30 minutes, sans engagement. Écrivez-nous, Styve vous répond du lundi au samedi.</p>
+        <a class="btn btn--lg" href={WA} target="_blank" rel="noopener">
+          <img class="wa" src="/icons/whatsapp.svg" alt="" width="18" height="18" />{CTA}
+        </a>
+        <ul class="close__contacts">
+          <li><span>WhatsApp</span><a class="link num" href={WA} target="_blank" rel="noopener">{PHONE}</a></li>
+          <li><span>E-mail</span><a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          <li><span>Studio</span>Dakar, Sénégal</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div class="foot__brand">
+        <Logo dark size={26} />
+        <p>À votre écoute, à votre service.</p>
+      </div>
+      <nav class="foot__col" aria-label="Pied de page">
+        <p>Studio</p>
+        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <div class="foot__col">
+        <p>Produits</p>
+        <a href="https://web.ekolys.com/" target="_blank" rel="noopener">Ekolys</a>
+        <a href="https://madia.akylian.com/" target="_blank" rel="noopener">Madia</a>
+        <a href="https://www.lokky.app/" target="_blank" rel="noopener">Lokky</a>
+      </div>
+      <div class="foot__col">
+        <p>Suivre</p>
+        <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a>
+        <a href={WA} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="wrap foot__legal">
+      <span>© 2026 CG Technology</span>
+      <span>Les noms et logos de produits appartiennent à leurs propriétaires.</span>
+    </div>
+  </footer>
+
+  <div class="actionbar">
+    <a class="btn btn--lg" href={WA} target="_blank" rel="noopener">
+      <img class="wa" src="/icons/whatsapp.svg" alt="" width="18" height="18" />{CTA}
+    </a>
+  </div>
+
+  <script>
+    const burger = document.querySelector<HTMLButtonElement>('.nav__burger');
+    const sheet = document.getElementById('sheet');
+    if (burger && sheet) {
+      const set = (open: boolean) => {
+        sheet.hidden = !open;
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        document.documentElement.style.overflow = open ? 'hidden' : '';
+      };
+      burger.addEventListener('click', () => set(sheet.hidden));
+      sheet.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    }
+    if (matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll<HTMLElement>('.frame, .panel').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+    }
+  </script>
+</Base>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 50; height: var(--nav); background: rgba(2, 26, 51, .8); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid var(--line); }
+  .nav__in { height: 100%; display: flex; align-items: center; gap: 40px; }
+  .nav__logo :global(.logo__name) { font-size: 17px; }
+  .nav__links { display: flex; gap: 28px; font-size: 14px; color: var(--text-2); }
+  .nav__links a, .nav__contact { transition: color .2s; }
+  .nav__links a:hover, .nav__contact:hover { color: var(--text); }
+  .nav__end { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+  .nav__contact { font-size: 14px; color: var(--text-2); }
+  .nav__burger { display: none; width: 38px; height: 38px; border-radius: 8px; border: 0; background: rgba(255,255,255,.06); box-shadow: 0 0 0 1px var(--line-2) inset; color: var(--text); align-items: center; justify-content: center; cursor: pointer; }
+  .sheet { position: fixed; inset: var(--nav) 0 0; background: var(--ground); }
+  .sheet nav { display: flex; flex-direction: column; padding-top: 12px; }
+  .sheet a { height: 58px; display: flex; align-items: center; border-bottom: 1px solid var(--line); font: 600 20px var(--f-display); letter-spacing: -0.01em; }
+  @media (max-width: 860px) {
+    .nav__links, .nav__contact { display: none; }
+    .nav__burger { display: inline-flex; }
+  }
+  @media (max-width: 639px) { .nav__end .btn { display: none; } }
+
+  .hero { position: relative; padding: 112px 0 0; overflow: hidden; }
+  .hero::before {
+    content: ''; position: absolute; inset: -20% -10% auto; height: 1100px; pointer-events: none;
+    background:
+      radial-gradient(50% 45% at 50% 0%, rgba(99,156,197,.30), transparent 70%),
+      radial-gradient(30% 30% at 82% 38%, rgba(99,156,197,.12), transparent 70%);
+  }
+  .hero h1 { position: relative; font-size: clamp(40px, 5.4vw + 6px, 80px); line-height: 1.02; letter-spacing: -0.035em; max-width: 15ch; }
+  .hero__row { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; margin-top: 36px; }
+  .hero__lead { font-size: clamp(17px, .4vw + 15px, 20px); color: var(--text-2); max-width: 46ch; line-height: 1.55; }
+  .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .stage { margin-top: 88px; perspective: 1800px; }
+  .tilt { position: relative; transform-origin: 50% 0; transform: rotateX(10deg) scale(.98); }
+  @supports (animation-timeline: view()) {
+    .tilt { animation: flatten linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; transform: rotateX(18deg) scale(.96); }
+    @keyframes flatten { to { transform: rotateX(0) scale(1); } }
+  }
+  .frame--hero { box-shadow: 0 0 0 1px var(--line-2), 0 -30px 120px -40px rgba(99,156,197,.55), 0 60px 120px -40px rgba(0,0,0,.8); }
+  .tilt :global(.hero__phone) { position: absolute; right: -24px; bottom: -48px; width: 21%; max-width: 250px; }
+  .stage::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -1px; height: 38%; background: linear-gradient(transparent, var(--ground) 85%); pointer-events: none; }
+
+  @media (max-width: 1023px) {
+    .hero { padding-top: 80px; }
+    .hero__row { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .stage { margin-top: 64px; }
+    .tilt :global(.hero__phone) { right: 0; width: 26%; bottom: -24px; }
+  }
+  @media (max-width: 639px) {
+    .hero { padding-top: 56px; }
+    .hero__actions .btn { width: 100%; }
+    .stage { margin-top: 48px; perspective: none; }
+    .tilt { transform: none; animation: none; }
+    .frame--hero .bar span { display: none; }
+    .tilt :global(.hero__phone) { display: none; }
+    .stage::after { height: 25%; }
+  }
+
+  .founder { padding-top: 120px; }
+  .statement { font: 600 clamp(26px, 2.2vw + 12px, 44px)/1.18 var(--f-display); letter-spacing: -0.025em; max-width: 26ch; color: var(--text); text-wrap: pretty; }
+  .founder__row { margin-top: 64px; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; padding-top: 32px; border-top: 1px solid var(--line); }
+  .who { display: flex; align-items: center; gap: 14px; }
+  .who__av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--raise-2); box-shadow: 0 0 0 1px var(--line-2); flex: none; }
+  .who b { display: block; font-weight: 600; }
+  .who span span { color: var(--text-2); font-size: 14px; }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .facts dt { font-weight: 600; font-size: 15px; }
+  .facts dd { margin: 2px 0 0; color: var(--text-2); font-size: 14px; }
+  @media (max-width: 1023px) { .founder__row { grid-template-columns: 1fr; } }
+  @media (max-width: 639px) { .facts { grid-template-columns: 1fr; gap: 16px; } .founder { padding-top: 96px; } }
+
+  .sec--line { border-top: 1px solid var(--line); }
+
+  .probs { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .probs li { padding: 8px 40px 8px 0; display: flex; flex-direction: column; gap: 12px; }
+  .probs li + li { padding-left: 40px; border-left: 1px solid var(--line); }
+  .probs :global(.probs__ic) { color: var(--sky); margin-bottom: 12px; }
+  .probs h3 { font-size: 21px; }
+  .probs__pain { color: var(--text-2); }
+  .probs__fix { margin-top: auto; padding-top: 16px; display: flex; gap: 10px; color: var(--text); font-weight: 500; }
+  .probs__fix :global(.icon) { color: var(--sky); flex: none; margin-top: 4px; }
+  @media (max-width: 1023px) {
+    .probs { grid-template-columns: 1fr; }
+    .probs li, .probs li + li { padding: 32px 0; border-left: 0; border-top: 1px solid var(--line); }
+    .probs li:first-child { border-top: 0; padding-top: 0; }
+  }
+
+  .panel {
+    position: relative; overflow: hidden; border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
+    box-shadow: 0 0 0 1px var(--line) inset;
+    display: grid; gap: 40px; padding: 48px;
+  }
+  .panel::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(600px circle at var(--mx, 80%) var(--my, 0%), rgba(99,156,197,.10), transparent 55%);
+  }
+  .panel > * { position: relative; }
+  .panel--ekolys { grid-template-columns: 5fr 6fr; align-items: center; }
+  .pname { font-size: 34px; letter-spacing: -0.03em; }
+  .pkind { color: var(--sky-hi); font-weight: 500; margin-top: 6px; }
+  .pdesc { color: var(--text-2); margin-top: 16px; max-width: 42ch; }
+  .pfig { display: flex; align-items: baseline; gap: 10px; margin: 32px 0 24px; color: var(--text-2); }
+  .pfig b { font: 700 48px/1 var(--f-display); color: var(--red-hi); letter-spacing: -0.03em; }
+  .panel__vis .frame { max-width: 552px; margin-left: auto; }
+
+  .panel-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .panel-row .panel { grid-template-columns: 1fr; padding: 40px 40px 0; align-content: start; }
+  .panel__vis--phone { height: 400px; overflow: hidden; display: flex; justify-content: center; }
+  .panel__vis--phone :global(.phone) { width: 260px; align-self: flex-start; }
+  .fan { height: 400px; position: relative; overflow: hidden; }
+  .fan :global(.phone) { position: absolute; width: 176px; border-radius: 26px; padding: 6px; }
+  .fan :global(.phone img) { border-radius: 20px; }
+  .fan :global(.fan__a) { left: 50%; top: 56px; transform: translateX(-122%) rotate(-6deg); }
+  .fan :global(.fan__c) { left: 50%; top: 56px; transform: translateX(22%) rotate(6deg); }
+  .fan :global(.fan__b) { left: 50%; top: 20px; transform: translateX(-50%); z-index: 1; }
+  .stores { display: flex; align-items: center; gap: 16px; }
+  .stores__badges { display: flex; gap: 8px; opacity: .9; }
+
+  @media (max-width: 1023px) {
+    .panel--ekolys { grid-template-columns: 1fr; }
+    .panel__vis .frame { margin: 0; }
+    .panel-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 639px) {
+    .panel { padding: 28px; gap: 28px; }
+    .panel-row .panel { padding: 28px 28px 0; }
+    .pname { font-size: 28px; }
+    .fan :global(.phone) { width: 150px; }
+    .fan, .panel__vis--phone { height: 320px; }
+    .panel__vis--phone :global(.phone) { width: 220px; }
+  }
+
+  .offers { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .offers__head { position: sticky; top: calc(var(--nav) + 48px); }
+  .offers__head h2 { font-size: clamp(34px, 3.2vw + 8px, 56px); }
+  .offers__head p { color: var(--text-2); font-size: 17px; margin: 20px 0 28px; max-width: 36ch; }
+  .offers__list li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .offers__list li:last-child { border-bottom: 1px solid var(--line); }
+  .offers__list :global(.offers__ic) { color: var(--sky); margin-top: 3px; }
+  .offers__list h3 { font-size: 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .offers__list p { color: var(--text-2); margin-top: 6px; max-width: 52ch; }
+  .tag { font: 500 12px/1 var(--f-body); letter-spacing: 0; color: #ffd5d6; background: rgba(235,47,51,.18); box-shadow: 0 0 0 1px rgba(235,47,51,.35) inset; padding: 6px 9px; border-radius: 999px; }
+  .flagship h3 { font-size: 24px; }
+  @media (max-width: 1023px) {
+    .offers { grid-template-columns: 1fr; gap: 40px; }
+    .offers__head { position: static; }
+  }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .steps li { position: relative; padding-top: 32px; border-top: 1px solid var(--line-2); }
+  .steps li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 0 4px var(--ground); }
+  .steps li:first-child::before { background: var(--red); }
+  .steps__n { font-size: 13px; color: var(--text-3); font-weight: 500; }
+  .steps h3 { font-size: 26px; margin: 8px 0 12px; }
+  .steps p { color: var(--text-2); }
+  @media (max-width: 1023px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 48px; } }
+  @media (max-width: 639px) { .steps { grid-template-columns: 1fr; row-gap: 40px; } }
+
+  .promise blockquote { margin: 0; font: 700 clamp(30px, 3.4vw + 8px, 60px)/1.08 var(--f-display); letter-spacing: -0.035em; max-width: 20ch; text-wrap: balance; }
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 80px; }
+  .values h3 { font-size: 19px; margin-bottom: 16px; }
+  .values li { display: flex; gap: 10px; padding: 7px 0; color: var(--text-2); }
+  .values li :global(.icon) { color: var(--sky); flex: none; margin-top: 5px; }
+  .terrain { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--text-2); max-width: 70ch; }
+  @media (max-width: 1023px) { .values { grid-template-columns: 1fr; gap: 32px; margin-top: 56px; } }
+
+  .close { text-align: center; overflow: hidden; border-top: 1px solid var(--line); }
+  .close::before { content: ''; position: absolute; inset: auto -20% -40% -20%; height: 90%; background: radial-gradient(45% 55% at 50% 100%, rgba(99,156,197,.28), transparent 70%); pointer-events: none; }
+  .close .wrap { display: flex; flex-direction: column; align-items: center; }
+  .close h2 { font-size: clamp(40px, 5vw + 6px, 76px); letter-spacing: -0.035em; margin-top: 32px; }
+  .close p { color: var(--text-2); font-size: 18px; max-width: 44ch; margin: 20px 0 36px; }
+  .close__contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin-top: 48px; color: var(--text); font-size: 15px; }
+  .close__contacts li { display: flex; gap: 10px; align-items: baseline; }
+  .close__contacts span { color: var(--text-3); font-size: 13px; }
+  @media (max-width: 639px) {
+    .close .btn { width: 100%; }
+    .close__contacts { flex-direction: column; align-items: center; }
+  }
+
+  .foot { border-top: 1px solid var(--line); background: var(--ground-deep); padding: 64px 0 28px; font-size: 14px; }
+  .foot__in { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+  .foot__brand p { color: var(--text-2); margin-top: 14px; }
+  .foot__col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .foot__col p { color: var(--text); font-weight: 500; margin-bottom: 4px; }
+  .foot__col a { color: var(--text-2); transition: color .2s; }
+  .foot__col a:hover { color: var(--text); }
+  .foot__legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 13px; }
+  @media (max-width: 860px) { .foot__in { grid-template-columns: 1fr 1fr 1fr; } .foot__brand { grid-column: 1 / -1; } }
+  @media (max-width: 639px) { .foot { padding-bottom: calc(28px + 76px + env(safe-area-inset-bottom)); } }
+
+  .actionbar { display: none; }
+  @media (max-width: 639px) {
+    .actionbar { display: block; position: fixed; inset: auto 0 0; z-index: 40; padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom)); background: rgba(1,17,31,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+    .actionbar .btn { width: 100%; }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+// Monogramme officiel (brief §7). Ne pas déformer ni recolorer.
+interface Props { dark?: boolean; size?: number; withName?: boolean; }
+const { dark = false, size = 36, withName = true } = Astro.props;
+const c = dark ? '#FFFFFF' : '#03203D';
+---
+<span class:list={['logo', { 'logo--dark': dark }]}>
+  <svg viewBox="0 0 120 120" width={size} height={size} aria-hidden="true">
+    <path d="M93.7 31.7A44 44 0 1 0 93.7 88.3" fill="none" stroke={c} stroke-width="16" />
+    <path d="M75.6 44.4A22 22 0 1 0 82 60H62" fill="none" stroke="#639CC5" stroke-width="11" />
+    <circle cx="105" cy="60" r="8" fill="#EB2F33" />
+  </svg>
+  {withName && <span class="logo__name">CG Technology</span>}
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo__name {
+    font-family: var(--f-display); font-weight: 800; font-size: 20px;
+    letter-spacing: -0.02em; color: var(--navy); white-space: nowrap;
+  }
+  .logo--dark .logo__name { color: #fff; }
+</style>

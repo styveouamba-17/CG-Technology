@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T12:00:00Z",
+  "title": "Design System: CG Technology",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Bleu nuit profond", "tonalRamp": ["#01111f", "#021a33", "#03203d", "#062947", "#0a3256"] },
+      "red": { "role": "primary", "displayName": "Rouge action" },
+      "sky": { "role": "secondary", "displayName": "Bleu ciel", "tonalRamp": ["#639cc5", "#8ec0e3"] },
+      "text": { "role": "neutral", "displayName": "Texte", "tonalRamp": ["#e8eff6", "#a9bccf", "#7f97ae"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero h1 only." },
+      "statement": { "displayName": "Statement", "purpose": "The founder paragraph." }
+    },
+    "shadows": [
+      { "name": "frame", "value": "0 0 0 1px rgba(255,255,255,.14), 0 40px 80px -30px rgba(0,0,0,.6)", "purpose": "Product capture frames." },
+      { "name": "frame-hero", "value": "0 0 0 1px rgba(255,255,255,.14), 0 -30px 120px -40px rgba(99,156,197,.55), 0 60px 120px -40px rgba(0,0,0,.8)", "purpose": "Hero frame lit from above." },
+      { "name": "button-primary", "value": "0 1px 0 rgba(255,255,255,.18) inset, 0 8px 24px -10px rgba(235,47,51,.7)", "purpose": "Primary action." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions." },
+      { "name": "hero-flatten", "value": "rotateX(18deg) scale(.96) to none, animation-timeline: view(), range entry 10% cover 40%", "purpose": "Hero frame settles flat while scrolling into view." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "639px" },
+      { "name": "menu", "value": "860px" },
+      { "name": "tablet", "value": "1023px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The WhatsApp diagnosis action, the only red element.",
+      "html": "<a class=\"ds-btn\">Diagnostic gratuit sur WhatsApp</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:10px;background:#eb2f33;color:#fff;font:500 15px Inter,sans-serif;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 24px -10px rgba(235,47,51,.7);transition:background .2s}.ds-btn:hover{background:#ff4a4e}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary navigation action.",
+      "html": "<a class=\"ds-btn-q\">Voir nos réalisations</a>",
+      "css": ".ds-btn-q{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:10px;background:rgba(255,255,255,.06);color:#e8eff6;font:500 15px Inter,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Sticky blurred bar with hairline.",
+      "html": "<nav class=\"ds-nav\"><b>CG Technology</b><span>Réalisations</span><span>Offres</span><span>Méthode</span></nav>",
+      "css": ".ds-nav{display:flex;gap:28px;align-items:center;height:64px;padding:0 32px;background:rgba(2,26,51,.8);border-bottom:1px solid rgba(255,255,255,.08);color:#a9bccf;font:14px Inter,sans-serif}.ds-nav b{color:#fff;font:700 17px 'Plus Jakarta Sans',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Linear-grade studio site in bleu nuit",
+    "overview": "The category standard executed at linear.app's finish. Bleu nuit is the single ground, hairlines replace boxes, sky-blue light comes from above, and real product captures carry the page. Red is reserved for the WhatsApp action and true figures.",
+    "keyCharacteristics": ["One dark navy ground", "Muted second half in display headings", "Real product captures in precise frames", "Hairline lists, no card grids"],
+    "rules": [
+      { "name": "The red is earned", "body": "Red only on the main action and real figures.", "section": "colors" },
+      { "name": "The muted half", "body": "A display line may end in the muted tone; one per heading.", "section": "typography" },
+      { "name": "Light, not paint", "body": "Colour fields are radial sky light at low opacity, never flat sky blocks.", "section": "elevation" }
+    ],
+    "dos": ["Show real captures of the studio's products", "Keep one wording for the WhatsApp action"],
+    "donts": ["No metaphors or costumes", "No eyebrows, stat strips, gradient text or icon-card grids", "No redrawn product UIs"]
+  }
+}
