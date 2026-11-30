@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import Phone from '../components/Phone.astro';
+import QRCode from 'qrcode';
 
 const WA = 'https://wa.me/221778966464?text=Bonjour%20CG%20Technology%2C%20je%20souhaite%20un%20diagnostic%20gratuit.';
 const PHONE = '+221 77 896 64 64';
@@ -40,6 +41,18 @@ const steps = [
   { t: 'Accompagner', d: 'Formation de vos équipes, maintenance et évolutions après la livraison.' },
 ];
 
+const faq = [
+  { q: 'Combien coûte un projet ?', a: 'Le prix dépend de votre besoin : nous le fixons sur devis, après un diagnostic gratuit de 30 minutes. Le devis est écrit et détaillé, avec les étapes et les dates de livraison. Un acompte de 40 à 50 % lance le travail.' },
+  { q: 'Le diagnostic est-il vraiment gratuit ?', a: 'Oui. 30 minutes sur WhatsApp, sans engagement, pour comprendre votre activité et vos priorités. Vous décidez ensuite si vous souhaitez un devis.' },
+  { q: 'Comment suivre l’avancement du projet ?', a: 'Vous recevez un planning daté et des points d’avancement réguliers. À chaque étape, une démonstration : vous validez avant que nous passions à la suivante.' },
+  { q: 'Que se passe-t-il après la livraison ?', a: 'Nous formons vos équipes, puis nous restons là : maintenance, mises à jour, sauvegardes, support et évolutions. Votre technologie est notre responsabilité, avant et après la livraison.' },
+  { q: 'Mon outil marchera-t-il sur téléphone, avec une connexion faible ?', a: 'C’est notre point de départ. Nos propres produits tournent au Sénégal : nous concevons pour le téléphone, les connexions instables, le paiement Mobile Money et des utilisateurs peu habitués au numérique.' },
+  { q: 'Travaillez-vous en dehors de Dakar ?', a: 'Le studio est basé à Dakar. Nous accompagnons aussi des clients au Congo (Brazzaville), à distance.' },
+];
+
+// QR code du lien WhatsApp, généré au build (pour les visiteurs sur ordinateur).
+const qr = await QRCode.toString(WA, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#03203D', light: '#FFFFFF' } });
+
 const values = [
   { t: 'Professionnel', items: ['Devis écrit et détaillé', 'Planning daté', 'Points d’avancement réguliers', 'Délais tenus'] },
   { t: 'À l’écoute', items: ['Diagnostic gratuit de 30 minutes', 'Démonstrations à chaque étape', 'Des mots simples, sans jargon'] },
@@ -55,7 +68,7 @@ const values = [
   <header class="nav">
     <div class="wrap nav__in">
       <a href="#top" class="nav__logo" aria-label="CG Technology, haut de page"><Logo dark size={28} /></a>
-      <nav class="nav__links" aria-label="Navigation principale">
+      <nav class="nav__links" aria-label="Navigation principale" data-spy>
         {nav.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
       <div class="nav__end">
@@ -75,14 +88,17 @@ const values = [
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap">
-        <h1>Des outils numériques utiles, <span class="muted">conçus à votre écoute.</span></h1>
+        <h1 class="hero__title">Des outils numériques utiles, <span class="muted">conçus à votre écoute.</span></h1>
         <div class="hero__row">
           <p class="hero__lead">CG Technology est un studio digital à Dakar. Nous concevons les plateformes, sites et logiciels des écoles, PME et entrepreneurs, et nous restons après la livraison.</p>
+          <div class="hero__cta">
           <div class="hero__actions">
             <a class="btn btn--lg" href={WA} target="_blank" rel="noopener">
               <img class="wa" src="/icons/whatsapp.svg" alt="" width="18" height="18" />{CTA}
             </a>
             <a class="btn btn--lg btn--quiet" href="#realisations">Voir nos réalisations</a>
+          </div>
+          <p class="hero__note"><span class="dot" aria-hidden="true"></span>30 minutes, sans engagement · Réponse du lundi au samedi</p>
           </div>
         </div>
       </div>
@@ -90,7 +106,7 @@ const values = [
         <div class="tilt">
           <div class="frame frame--hero">
             <div class="bar"><i></i><i></i><i></i><span>web.ekolys.com · Tableau de bord</span></div>
-            <img src="/img/ekolys-dashboard.webp" alt="Tableau de bord d’Ekolys : élèves inscrits, classes actives, mensualités collectées et remplissage des classes" width="1320" height="560" fetchpriority="high" />
+            <div class="shot"><img src="/img/ekolys-dashboard.webp" alt="Tableau de bord d’Ekolys : élèves inscrits, classes actives, mensualités collectées et remplissage des classes" width="1320" height="560" fetchpriority="high" /></div>
           </div>
           <Phone class="hero__phone" src="/img/madia-mobile.webp" alt="Accueil de Madia sur téléphone : vendeurs en direct et plats populaires près de vous" loading="eager" />
         </div>
@@ -99,11 +115,11 @@ const values = [
 
     <section class="sec founder" id="studio">
       <div class="wrap">
-        <p class="statement">
+        <p class="statement reveal">
           Derrière CG Technology, il y a Styve Ouamba, développeur à Dakar.
           <span class="muted">Vous parlez directement à celui qui conçoit, code et maintient votre outil. Sans intermédiaire, sans jargon.</span>
         </p>
-        <div class="founder__row">
+        <div class="founder__row reveal">
           <div class="who">
             <span class="who__av"><Logo dark size={30} withName={false} /></span>
             <span><b>Styve Ouamba</b><span>Fondateur, développeur d’applications et d’objets connectés</span></span>
@@ -119,11 +135,11 @@ const values = [
 
     <section class="sec sec--line" id="problemes">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <h2>Ce que nous réglons</h2>
           <p>Trois situations que vivent la plupart des écoles et des commerces avec qui nous parlons.</p>
         </div>
-        <ul class="probs">
+        <ul class="probs reveal-list">
           {problems.map((p) => (
             <li>
               <Icon name={p.icon} size={22} class="probs__ic" />
@@ -138,12 +154,12 @@ const values = [
 
     <section class="sec sec--line" id="realisations">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <h2>Nos produits tournent déjà au Sénégal</h2>
           <p>Nous construisons et faisons tourner nos propres outils. Ce que nous apprenons sur le terrain profite à chaque client.</p>
         </div>
 
-        <article class="panel panel--ekolys">
+        <article class="panel panel--ekolys reveal">
           <div class="panel__text">
             <h3 class="pname">Ekolys</h3>
             <p class="pkind">Logiciel de gestion scolaire</p>
@@ -156,7 +172,7 @@ const values = [
           </div>
         </article>
 
-        <div class="panel-row">
+        <div class="panel-row reveal-list">
           <article class="panel">
             <div class="panel__text">
               <h3 class="pname">Madia</h3>
@@ -197,7 +213,7 @@ const values = [
           <p>Prix sur devis, après un diagnostic gratuit. Vous savez ce que vous payez, et pourquoi.</p>
           <a class="link" href={WA} target="_blank" rel="noopener">Décrire mon besoin sur WhatsApp <Icon name="arrow" size={15} /></a>
         </div>
-        <ul class="offers__list">
+        <ul class="offers__list reveal-list">
           {offers.map((o) => (
             <li class:list={{ flagship: o.flagship }}>
               <Icon name={o.icon} size={20} class="offers__ic" />
@@ -213,11 +229,11 @@ const values = [
 
     <section class="sec sec--line" id="methode">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <h2>Quatre étapes, aucune surprise</h2>
           <p>Vous savez toujours où en est votre projet, ce qui vient ensuite et quand.</p>
         </div>
-        <ol class="steps">
+        <ol class="steps reveal-list">
           {steps.map((s, i) => (
             <li>
               <span class="steps__n num">Étape {i + 1}</span>
@@ -231,8 +247,8 @@ const values = [
 
     <section class="sec sec--line promise" id="engagements">
       <div class="wrap">
-        <blockquote>« Votre technologie est notre responsabilité, <span class="muted">avant et après la livraison.</span> »</blockquote>
-        <div class="values">
+        <blockquote class="reveal">« Votre technologie est notre responsabilité, <span class="muted">avant et après la livraison.</span> »</blockquote>
+        <div class="values reveal-list">
           {values.map((v) => (
             <div>
               <h3>{v.t}</h3>
@@ -242,6 +258,29 @@ const values = [
         </div>
         <p class="terrain">Pensé pour le terrain : connexion instable, paiement Mobile Money, usage sur téléphone, utilisateurs peu habitués au numérique.</p>
       </div>
+    </section>
+
+    <section class="sec sec--line" id="questions">
+      <div class="wrap faq">
+        <div class="faq__head">
+          <h2>Vos questions, <span class="muted">nos réponses.</span></h2>
+          <p>Une autre question ? Posez-la directement à Styve.</p>
+          <a class="link" href={WA} target="_blank" rel="noopener">Écrire sur WhatsApp <Icon name="arrow" size={15} /></a>
+        </div>
+        <div class="faq__list reveal-list">
+          {faq.map((f, i) => (
+            <details name="faq" open={i === 0}>
+              <summary><span>{f.q}</span><i class="faq__pm" aria-hidden="true"></i></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <script type="application/ld+json" set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      })} />
     </section>
 
     <section class="sec close" id="contact">
@@ -257,6 +296,10 @@ const values = [
           <li><span>E-mail</span><a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
           <li><span>Studio</span>Dakar, Sénégal</li>
         </ul>
+        <figure class="qr">
+          <div class="qr__code" set:html={qr} />
+          <figcaption>Sur ordinateur ? Scannez avec votre téléphone pour nous écrire sur WhatsApp.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
@@ -290,12 +333,13 @@ const values = [
     </div>
   </footer>
 
-  <div class="actionbar">
+  <div class="actionbar" id="actionbar">
     <a class="btn btn--lg" href={WA} target="_blank" rel="noopener">
       <img class="wa" src="/icons/whatsapp.svg" alt="" width="18" height="18" />{CTA}
     </a>
   </div>
 
+  <script is:inline>document.documentElement.classList.add('js');</script>
   <script>
     const burger = document.querySelector<HTMLButtonElement>('.nav__burger');
     const sheet = document.getElementById('sheet');
@@ -306,9 +350,52 @@ const values = [
         burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
         document.documentElement.style.overflow = open ? 'hidden' : '';
       };
-      burger.addEventListener('click', () => set(sheet.hidden));
+      burger.addEventListener('click', () => {
+        const open = sheet.hidden;
+        set(open);
+        if (open) sheet.querySelector<HTMLElement>('a')?.focus();
+      });
       sheet.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+      document.addEventListener('keydown', (e) => {
+        if (sheet.hidden) return;
+        if (e.key === 'Escape') { set(false); burger.focus(); return; }
+        if (e.key !== 'Tab') return;
+        // garde le focus dans le menu ouvert (liens + bouton de fermeture)
+        const items = [burger, ...sheet.querySelectorAll<HTMLElement>('a')];
+        const i = items.indexOf(document.activeElement as HTMLElement);
+        const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+        e.preventDefault(); items[next].focus();
+      });
+    }
+
+    // Barre du haut : filet visible seulement une fois la page défilée.
+    const nav = document.querySelector<HTMLElement>('.nav');
+    const onScroll = () => nav?.classList.toggle('nav--scrolled', scrollY > 8);
+    onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+    // Lien de navigation de la section visible.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy] a')];
+    const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)).filter(Boolean) as HTMLElement[];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.toggleAttribute('aria-current', a.hash === `#${en.target.id}`));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => spy.observe(s));
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) links.forEach((a) => a.removeAttribute('aria-current')); }, { rootMargin: '-45% 0px -50% 0px' })
+      .observe(document.getElementById('top')!);
+
+    // Barre WhatsApp mobile : seulement quand aucun autre bouton WhatsApp n'est à l'écran.
+    const bar = document.getElementById('actionbar');
+    const ctas = [document.querySelector('.hero__actions'), document.querySelector('#contact .btn')].filter(Boolean) as Element[];
+    if (bar && ctas.length) {
+      const seen = new Set<Element>();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
+        bar.classList.toggle('actionbar--on', seen.size === 0);
+      });
+      ctas.forEach((c) => io.observe(c));
     }
     if (matchMedia('(hover: hover)').matches) {
       document.querySelectorAll<HTMLElement>('.frame, .panel').forEach((el) => {
@@ -323,12 +410,13 @@ const values = [
 </Base>
 
 <style>
-  .nav { position: sticky; top: 0; z-index: 50; height: var(--nav); background: rgba(2, 26, 51, .8); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid var(--line); }
+  .nav { position: sticky; top: 0; z-index: 50; height: var(--nav); background: rgba(2, 26, 51, .8); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s, background-color .3s; }
+  .nav--scrolled { border-bottom-color: var(--line); background: rgba(2, 26, 51, .86); }
   .nav__in { height: 100%; display: flex; align-items: center; gap: 40px; }
   .nav__logo :global(.logo__name) { font-size: 17px; }
   .nav__links { display: flex; gap: 28px; font-size: 14px; color: var(--text-2); }
   .nav__links a, .nav__contact { transition: color .2s; }
-  .nav__links a:hover, .nav__contact:hover { color: var(--text); }
+  .nav__links a:hover, .nav__contact:hover, .nav__links a[aria-current] { color: var(--text); }
   .nav__end { margin-left: auto; display: flex; align-items: center; gap: 20px; }
   .nav__contact { font-size: 14px; color: var(--text-2); }
   .nav__burger { display: none; width: 38px; height: 38px; border-radius: 8px; border: 0; background: rgba(255,255,255,.06); box-shadow: 0 0 0 1px var(--line-2) inset; color: var(--text); align-items: center; justify-content: center; cursor: pointer; }
@@ -351,7 +439,17 @@ const values = [
   .hero h1 { position: relative; font-size: clamp(40px, 5.4vw + 6px, 80px); line-height: 1.02; letter-spacing: -0.035em; max-width: 15ch; }
   .hero__row { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; margin-top: 36px; }
   .hero__lead { font-size: clamp(17px, .4vw + 15px, 20px); color: var(--text-2); max-width: 46ch; line-height: 1.55; }
-  .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero__cta { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+  .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .hero__note { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--text-3); }
+  .hero__note .dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--sky-hi); flex: none; }
+  .hero__note .dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 1px var(--sky); animation: ping 2.4s var(--ease) infinite; }
+  @keyframes ping { 0% { transform: scale(.5); opacity: .9; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+
+  /* Entrée au chargement : titre, puis texte et boutons, puis la capture. */
+  .hero__title { animation: rise .9s var(--ease) .05s both; }
+  .hero__row { animation: rise .9s var(--ease) .18s both; }
+  .stage { animation: fade 1.4s var(--ease) .35s both; }
 
   .stage { margin-top: 88px; perspective: 1800px; }
   .tilt { position: relative; transform-origin: 50% 0; transform: rotateX(10deg) scale(.98); }
@@ -366,6 +464,8 @@ const values = [
   @media (max-width: 1023px) {
     .hero { padding-top: 80px; }
     .hero__row { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .hero__cta { align-items: stretch; }
+    .hero__actions { justify-content: flex-start; }
     .stage { margin-top: 64px; }
     .tilt :global(.hero__phone) { right: 0; width: 26%; bottom: -24px; }
   }
@@ -374,9 +474,14 @@ const values = [
     .hero__actions .btn { width: 100%; }
     .stage { margin-top: 48px; perspective: none; }
     .tilt { transform: none; animation: none; }
-    .frame--hero .bar span { display: none; }
-    .tilt :global(.hero__phone) { display: none; }
-    .stage::after { height: 25%; }
+    .frame--hero .bar span { font-size: 10px; margin-left: 6px; }
+    /* Sur téléphone, on recadre la capture pour qu'elle reste lisible, et le téléphone Madia passe devant. */
+    .frame--hero .shot { aspect-ratio: 1 / .82; overflow: hidden; }
+    .frame--hero .shot img { width: 225%; max-width: none; }
+    .tilt :global(.hero__phone) { right: -4px; bottom: -36px; width: 40%; padding: 5px; border-radius: 26px; }
+    .tilt :global(.hero__phone img) { border-radius: 21px; }
+    .stage { padding-bottom: 28px; }
+    .stage::after { height: 22%; }
   }
 
   .founder { padding-top: 120px; }
@@ -501,6 +606,44 @@ const values = [
     .close__contacts { flex-direction: column; align-items: center; }
   }
 
+  .faq { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .faq__head { position: sticky; top: calc(var(--nav) + 48px); }
+  .faq__head h2 { font-size: clamp(34px, 3.2vw + 8px, 56px); }
+  .faq__head p { color: var(--text-2); font-size: 17px; margin: 20px 0 28px; max-width: 34ch; }
+  .faq__list details { border-top: 1px solid var(--line); }
+  .faq__list details:last-child { border-bottom: 1px solid var(--line); }
+  .faq__list summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; cursor: pointer; font: 600 19px/1.35 var(--f-display); letter-spacing: -0.015em; color: var(--text); border-radius: 6px; }
+  .faq__list summary::-webkit-details-marker { display: none; }
+  .faq__list summary span { transition: color .2s; }
+  .faq__list summary:hover span { color: #fff; }
+  .faq__pm { position: relative; width: 22px; height: 22px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-2) inset; }
+  .faq__pm::before, .faq__pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; margin: -.75px 0 0 -5px; background: var(--text-2); border-radius: 1px; transition: transform .35s var(--ease); }
+  .faq__pm::after { transform: rotate(90deg); }
+  details[open] .faq__pm::after { transform: rotate(0); }
+  .faq__list details p { color: var(--text-2); padding: 0 56px 28px 0; max-width: 62ch; }
+  /* Ouverture animée là où le navigateur sait animer la hauteur. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq__list { interpolate-size: allow-keywords; }
+    .faq__list details::details-content { block-size: 0; overflow: hidden; transition: block-size .4s var(--ease), content-visibility .4s allow-discrete; }
+    .faq__list details[open]::details-content { block-size: auto; }
+  }
+  @media (max-width: 1023px) {
+    .faq { grid-template-columns: 1fr; gap: 40px; }
+    .faq__head { position: static; }
+  }
+  @media (max-width: 639px) {
+    .faq__list summary { font-size: 17px; padding: 22px 0; }
+    .faq__list details p { padding-right: 0; }
+  }
+
+  .qr { display: none; }
+  @media (min-width: 1024px) and (hover: hover) {
+    .qr { display: flex; align-items: center; gap: 18px; margin: 44px 0 0; padding: 12px 22px 12px 12px; border-radius: 14px; background: rgba(255,255,255,.03); box-shadow: 0 0 0 1px var(--line-2) inset; text-align: left; }
+    .qr__code { width: 92px; height: 92px; padding: 7px; background: #fff; border-radius: 9px; flex: none; }
+    .qr__code :global(svg) { width: 100%; height: 100%; }
+    .qr figcaption { color: var(--text-2); font-size: 14px; line-height: 1.45; max-width: 25ch; }
+  }
+
   .foot { border-top: 1px solid var(--line); background: var(--ground-deep); padding: 64px 0 28px; font-size: 14px; }
   .foot__in { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
   .foot__brand p { color: var(--text-2); margin-top: 14px; }
@@ -516,5 +659,8 @@ const values = [
   @media (max-width: 639px) {
     .actionbar { display: block; position: fixed; inset: auto 0 0; z-index: 40; padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom)); background: rgba(1,17,31,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
     .actionbar .btn { width: 100%; }
+    /* Avec JavaScript, la barre n'apparaît que lorsqu'aucun autre bouton WhatsApp n'est visible. */
+    :global(.js) .actionbar { transform: translateY(110%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s; }
+    :global(.js) .actionbar.actionbar--on { transform: none; visibility: visible; transition: transform .4s var(--ease); }
   }
 </style>

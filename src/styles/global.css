@@ -1,5 +1,12 @@
 /* CG Technology : système visuel (charte §7, finition de niveau Linear) */
 
+/* Polices auto-hébergées (sous-ensemble latin, SIL OFL 1.1) : aucune requête vers un service tiers. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/inter-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2'); }
+
 :root {
   --navy: #03203d;
   --ground: #021a33;
@@ -114,6 +121,18 @@ h3 { letter-spacing: -0.015em; line-height: 1.25; }
 .bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #f3f6f9; border-bottom: 1px solid #e2e8ef; }
 .bar i { width: 9px; height: 9px; border-radius: 50%; background: #d3dbe4; }
 .bar span { margin-left: 10px; font-size: 11px; color: #6c7f93; }
+
+/* Mouvement : entrées courtes en ease-out exponentiel, jamais de rebond. */
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+/* Révélation au défilement : CSS seul (scroll-driven), contenu visible tel quel sans prise en charge. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .reveal-list > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .reveal-list > :nth-child(2) { animation-range: entry 6% entry 61%; }
+  .reveal-list > :nth-child(3) { animation-range: entry 12% entry 67%; }
+  .reveal-list > :nth-child(4) { animation-range: entry 18% entry 73%; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .001ms !important; }

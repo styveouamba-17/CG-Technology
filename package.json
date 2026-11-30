@@ -12,6 +12,7 @@
     "astro": "^5.15.0"
   },
   "devDependencies": {
+    "qrcode": "^1.5.4",
     "sharp": "^0.34.4"
   },
   "engines": {

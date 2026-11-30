@@ -14,11 +14,13 @@ node scripts/make-images.mjs   # régénère favicon, apple-touch-icon et og.png
 
 ## Structure
 
-- `src/pages/index.astro` : la page (contenus, liens WhatsApp, e-mail, réseaux en haut du fichier)
+- `src/pages/index.astro` : la page (contenus, questions fréquentes, liens WhatsApp, e-mail, réseaux en haut du fichier)
 - `src/components/` : logo, icônes, cadre de téléphone
 - `src/styles/global.css` : couleurs et typographies de la charte
 - `public/img/` : captures réelles d'Ekolys, Madia et Lokky
 - `public/` : favicon, image de partage (og.png), icônes de marques
+- `public/fonts/` : polices Inter et Plus Jakarta Sans auto-hébergées (licences dans `LICENCES.txt`)
+- `src/pages/404.astro`, `robots.txt.ts`, `sitemap.xml.ts` : page d'erreur, fichiers pour les moteurs de recherche
 - `DESIGN.md` : règles visuelles du site
 
 ## Mise en ligne sur Vercel (gratuit)

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+
+const WA = 'https://wa.me/221778966464?text=Bonjour%20CG%20Technology%2C%20je%20souhaite%20un%20diagnostic%20gratuit.';
+---
+<Base title="Page introuvable · CG Technology" description="Cette page n’existe pas ou a été déplacée. Retrouvez le site de CG Technology, studio digital à Dakar.">
+  <meta name="robots" content="noindex" slot="head" />
+  <main class="nf">
+    <div class="wrap nf__in">
+      <a href="/" aria-label="CG Technology, accueil"><Logo dark size={48} withName={false} /></a>
+      <p class="nf__code num">404</p>
+      <h1>Cette page n’existe pas, <span class="muted">ou plus.</span></h1>
+      <p class="nf__lead">Le lien est peut-être incomplet. Revenez à l’accueil, ou écrivez-nous : nous vous répondons du lundi au samedi.</p>
+      <div class="nf__actions">
+        <a class="btn btn--lg btn--quiet" href="/">Retour à l’accueil</a>
+        <a class="btn btn--lg" href={WA} target="_blank" rel="noopener">
+          <img class="wa" src="/icons/whatsapp.svg" alt="" width="18" height="18" />Diagnostic gratuit sur WhatsApp
+        </a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: grid; place-items: center; position: relative; overflow: hidden; padding: 64px 0; }
+  .nf::before { content: ''; position: absolute; inset: -30% -10% auto; height: 900px; pointer-events: none; background: radial-gradient(45% 45% at 50% 0%, rgba(99,156,197,.28), transparent 70%); }
+  .nf__in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .nf__code { margin-top: 40px; font: 700 15px/1 var(--f-body); letter-spacing: .2em; color: var(--text-3); }
+  .nf h1 { margin-top: 18px; font-size: clamp(36px, 4vw + 10px, 64px); letter-spacing: -0.035em; max-width: 16ch; }
+  .nf__lead { margin: 22px 0 36px; color: var(--text-2); font-size: 18px; max-width: 44ch; }
+  .nf__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  @media (max-width: 639px) { .nf__actions .btn { width: 100%; } }
+</style>
