@@ -138,6 +138,10 @@ Plus Jakarta Sans 700 for display and headings (brand-pinned), Inter 400/500 for
 
 One `.wrap` of 1200px with a 32px gutter (20px on phones). Sections are `160px` top and bottom (120 tablet, 96 phone), separated by one full-width hairline. Section heads are a two-column row: heading left, one sentence right, aligned to the bottom. Lists use hairline rows (offers), hairline columns (problems), or a hairline timeline (method), never a grid of equal cards.
 
+## Motion
+
+Short exponential ease-outs (`--ease`), never a bounce. On load the hero enters in three beats: title, then lead and actions, then the product capture fading in. Further down, section heads, statements and list rows rise 22px into place as they enter the viewport (`.reveal`, `.reveal-list`), using CSS scroll-driven animations only: browsers without support show the content as is. Sticky heads (offers, questions) are never animated. Everything is switched off under `prefers-reduced-motion`.
+
 ## Elevation & Depth
 
 Depth comes from light and hairlines. Product frames carry a 1px white-14 % ring plus a long soft drop shadow; the hero frame also casts sky light upward. Panels have an inset 1px hairline and a faint top-to-bottom white wash; a radial sky light follows the pointer on panels and frames.
@@ -155,10 +159,16 @@ Primary: red, 46px (54px large), inset top highlight, soft red shadow; presses t
 Product panels only (Ekolys wide, Madia and Lokky side by side). Content is never placed in a card for its own sake.
 
 ### Navigation
-Sticky 64px bar, ground at 80 % with blur, hairline under it. Links in `text-2`, the red "Nous écrire" button at right. Under 860px a menu button opens a full-screen sheet; under 640px a fixed bottom bar carries the WhatsApp action.
+Sticky 64px bar, ground at 80 % with blur; its hairline appears only once the page has scrolled. The link of the section in view turns to `text`. Links in `text-2`, the red "Nous écrire" button at right. Under 860px a menu button opens a full-screen sheet (focus kept inside, Escape closes it); under 640px a fixed bottom bar carries the WhatsApp action, shown only while neither the hero nor the contact button is on screen.
+
+### Questions
+A two-column row like the offers: sticky head left, hairline rows of native `details` right, one open at a time, the answer opening with a height transition where supported. Answers restate only facts from the brief; the list is mirrored in a `FAQPage` JSON-LD block.
+
+### Contact QR
+On desktop (pointer devices from 1024px), the close section adds a small hairline-ringed QR code of the WhatsApp link, navy on white for reliable scanning, so a visitor on a computer can continue on their phone.
 
 ### Product frame (signature)
-A browser frame (light bar with three dots and the product URL) holding a real capture. In the hero it starts tilted back in perspective and settles flat as it scrolls into view (CSS scroll-driven animation, static tilt fallback, flat under reduced motion), with the Madia phone standing in front of its right edge on desktop.
+A browser frame (light bar with three dots and the product URL) holding a real capture. In the hero it starts tilted back in perspective and settles flat as it scrolls into view (CSS scroll-driven animation, static tilt fallback, flat under reduced motion), with the Madia phone standing in front of its right edge. On phones the capture is cropped to its left part so it stays readable, and the Madia phone stays in front.
 
 ## Do's and Don'ts
 

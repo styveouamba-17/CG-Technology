@@ -1,0 +1,6 @@
+Polices auto-hébergées (sous-ensemble latin), issues de Fontsource 5.3.0.
+
+- Inter 400, 500, 600 : Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- Plus Jakarta Sans 700, 800 : Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+
+Ces polices sont distribuées sous licence SIL Open Font License 1.1 : https://openfontlicense.org
